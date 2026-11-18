@@ -4,7 +4,7 @@ import (
 	"testing"
 
 	"github.com/nickwells/mathutil.mod/v2/mathutil"
-	"github.com/nickwells/testhelper.mod/v2/testhelper"
+	"github.com/nickwells/testhelper.mod/v3/testhelper"
 )
 
 func TestDigitsForSigFigs(t *testing.T) {
@@ -102,7 +102,7 @@ func TestDigitsForSigFigs(t *testing.T) {
 	}
 
 	for _, tc := range testCases {
-		panicked, panicVal := testhelper.PanicSafe(func() {
+		pi := testhelper.PanicSafe(func() {
 			w, p := mathutil.FmtValsForSigFigs(tc.sigFigs, tc.v)
 			testhelper.DiffInt(t, tc.IDStr(), "width", w, tc.expWidth)
 			testhelper.DiffInt(t, tc.IDStr(), "precision", p, tc.expPrec)
@@ -117,7 +117,7 @@ func TestDigitsForSigFigs(t *testing.T) {
 			testhelper.DiffInt(t,
 				tc.IDStr()+" (-ve value)", "precision", p, tc.expPrec)
 		})
-		testhelper.CheckExpPanic(t, panicked, panicVal, tc)
+		testhelper.CheckExpPanic(t, pi, tc)
 	}
 }
 
@@ -171,11 +171,11 @@ func TestDigitsForSigFigsMulti(t *testing.T) {
 	}
 
 	for _, tc := range testCases {
-		panicked, panicVal := testhelper.PanicSafe(func() {
+		pi := testhelper.PanicSafe(func() {
 			w, p := mathutil.FmtValsForSigFigsMulti(tc.sigFigs, tc.v, tc.vals...)
 			testhelper.DiffInt(t, tc.IDStr(), "width", w, tc.expWidth)
 			testhelper.DiffInt(t, tc.IDStr(), "precision", p, tc.expPrec)
 		})
-		testhelper.CheckExpPanic(t, panicked, panicVal, tc)
+		testhelper.CheckExpPanic(t, pi, tc)
 	}
 }

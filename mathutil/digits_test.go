@@ -4,7 +4,7 @@ import (
 	"testing"
 
 	"github.com/nickwells/mathutil.mod/v2/mathutil"
-	"github.com/nickwells/testhelper.mod/v2/testhelper"
+	"github.com/nickwells/testhelper.mod/v3/testhelper"
 )
 
 func TestDigits(t *testing.T) {
@@ -138,7 +138,7 @@ func TestDigitsInBase(t *testing.T) {
 	}
 
 	for _, tc := range testCases {
-		panicked, panicVal := testhelper.PanicSafe(func() {
+		pi := testhelper.PanicSafe(func() {
 			digits := mathutil.DigitsInBase(tc.v, tc.base)
 			testhelper.DiffInt(t, tc.IDStr(), "digits", digits, tc.expDigits)
 
@@ -152,6 +152,6 @@ func TestDigitsInBase(t *testing.T) {
 					t, tc.IDStr(), "digits", digits, tc.expDigits+1)
 			}
 		})
-		testhelper.CheckExpPanic(t, panicked, panicVal, tc)
+		testhelper.CheckExpPanic(t, pi, tc)
 	}
 }
